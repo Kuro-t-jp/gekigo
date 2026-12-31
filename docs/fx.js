@@ -102,7 +102,7 @@ function setStage(id){if(SC2[id]){STAGE=ST[id];layers=SC2[id];FX.scr=[];return}l
     else{for(const x of[180,600,1400,1820]){g.fillStyle=S.mid;g.fillRect(x-44,0,88,H);g.fillStyle='#8a6a2a';g.fillRect(x-56,G-40,112,50);g.fillRect(x-56,70,112,22);g.fillStyle=mix(S.mid,'#ff6a5a',.25);g.fillRect(x-36,92,14,G-130);g.fillStyle='#ffb040';g.beginPath();g.moveTo(x-16,G-260);g.quadraticCurveTo(x-20,G-300,x,G-330);g.quadraticCurveTo(x+20,G-300,x+16,G-260);g.fill();g.fillStyle='#fff0b0';g.beginPath();g.ellipse(x,G-272,8,16,0,0,TAU);g.fill();g.fillStyle='#8a6a2a';g.fillRect(x-22,G-260,44,14)}
       g.fillStyle='#2a0610';g.fillRect(870,G-330,260,350);g.fillStyle='#8a6a2a';g.beginPath();g.moveTo(860,G-310);g.lineTo(1000,G-470);g.lineTo(1140,G-310);g.fill();g.fillStyle='#d8283c';g.beginPath();g.arc(1000,G-370,30,0,TAU);g.fill();g.fillStyle='#ffd060';g.fillRect(994,G-394,12,48)}
   });
-  const S0=STAGE,hz=S0.sky[2];TEX.age(layers.far,hz,.7,3);TEX.age(layers.mid,hz,.72,0);layers.floor=TEX.floor(S0);layers.cl=TEX.tint(TEX.cl,mix(S0.sky[0],S0.sky[1],.45),mix(S0.sky[2],'#ffffff',.35));
+  const S0=STAGE,hz=S0.sky[2];TEX.age(layers.far,hz,S0.tx??.7,S0.fb??3);TEX.age(layers.mid,hz,S0.tx??.72,0);layers.floor=TEX.floor(S0);layers.cl=TEX.tint(TEX.cl,mix(S0.sky[0],S0.sky[1],.45),mix(S0.sky[2],'#ffffff',.35));
   SC2[id]=layers;const ks=Object.keys(SC2);if(ks.length>5)delete SC2[ks[0]===id?ks[1]:ks[0]]
 }
 // ===== 音 (すべてその場で合成) =====

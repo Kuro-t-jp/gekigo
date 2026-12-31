@@ -41,11 +41,12 @@ const FRONT={
   library(g,VW,VH,GY,t){g.save();g.font='22px serif';g.textAlign='center';fall(g,VW,VH,t,26,{v:-46,w:10,s:40,d:()=>{}});for(let i=0;i<26;i++){const y=GY+40-((t*(24+sr(i)*40)+sr(i+5)*900)%(GY+60)),x=((sr(i+30)*VW*2-cam.x*.6)%VW+VW)%VW+Math.sin(t+i)*20;g.globalAlpha=.6*Math.sin(clamp(y/GY,0,1)*Math.PI);g.fillStyle='#ffd880';g.fillText('ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i],x,y)}g.restore()}
 };
 let id0='';
+const NEARS={}; // 中景より手前で動くもの
 const FLOOR={city:{refl:.42,crowd:1},temple:{refl:0,crowd:0,tile:1},volcano:{refl:.12,lava:1},storm:{refl:.22,crowd:1,tile:1},ice:{refl:.5},bamboo:{refl:0,stone:1},library:{refl:.18,carpet:1,tile:1}};
 function drawStage(g,VW,VH,GY,t){
   const S=STAGE,id=S.id,FL=FLOOR[id],z=cam.z/.95,G=g.createLinearGradient(0,0,0,GY);G.addColorStop(0,S.sky[0]);G.addColorStop(.55,S.sky[1]);G.addColorStop(1,S.sky[2]);g.fillStyle=G;g.fillRect(-60,-60,VW+120,GY+64);
   SKY[id](g,VW,VH,GY,t);
-  if(!['library','live','space','void','abyss'].includes(id))for(const [y,h,v,a,k] of[[GY-560,330,9,.85,1.5],[GY-400,230,20,.6,1.1]]){const w=1500*k,o=((t*v+cam.x*.08*k)%w+w)%w;g.globalAlpha=a;for(let x=-o;x<VW+60;x+=w)g.drawImage(layers.cl,x,y,w+1,h);g.globalAlpha=1}
+  if(!S.nc&&!['library','live','space','void','abyss'].includes(id))for(const [y,h,v,a,k] of[[GY-560,330,9,.85,1.5],[GY-400,230,20,.6,1.1]]){const w=1500*k,o=((t*v+cam.x*.08*k)%w+w)%w;g.globalAlpha=a;for(let x=-o;x<VW+60;x+=w)g.drawImage(layers.cl,x,y,w+1,h);g.globalAlpha=1}
   const lay=(c,p,q)=>{const k=(1+(z-1)*q)*Math.max(1,VW/1500),w=2000*k,h=900*k;g.drawImage(c,VW/2-w/2-cam.x*p*k,GY-700*k,w,h);return[c,VW/2-w/2-cam.x*p*k,w,h,k]};
   lay(layers.far,.18,.35);
   let M=g.createLinearGradient(0,GY-330,0,GY);M.addColorStop(0,'rgba(0,0,0,0)');M.addColorStop(1,S.sky[2]);g.fillStyle=M;g.globalAlpha=.55;g.fillRect(-60,GY-330,VW+120,340);g.globalAlpha=1;
@@ -57,6 +58,7 @@ function drawStage(g,VW,VH,GY,t){
   if(id==='library')for(const x of[180,600,1400,1820])gl(g,'#ff9a30',lx+x*lk,GY-295*lk,150+Math.sin(t*11+x)*10,.7);
   if(id==='storm')for(const x of[260,700,1300,1740])gl(g,'#8ae8ff',lx+x*lk,GY-490*lk,84+Math.sin(t*5+x)*10,.9);
   if(id==='ice')for(let i=0;i<14;i++){const a=Math.max(0,Math.sin(t*2+i*2.7));gl(g,'#ffffff',lx+(100+i*140)*lk,GY-(80+sr(i)*180)*lk,26*a,a)}
+  if(NEARS[id]){g.save();NEARS[id](g,VW,VH,GY,t);g.restore();g.globalAlpha=1}
   const gy=GY-34*cam.z,fx=(w,d)=>VW/2+(w-cam.x)*cam.z*(1+1.7*d),H=VH-gy;
   if(FL.crowd)crowd(g,VW,gy+8,S.mid,S.line,t);
   if(id==='volcano'){g.fillStyle='#ff5a14';g.fillRect(-60,gy-20,VW+120,24);g.fillStyle='#ffd040';for(let i=0;i<16;i++){const x=((i*110+t*60-cam.x*.7)%(VW+200)+VW+200)%(VW+200)-100;g.beginPath();g.ellipse(x,gy-10,46,4+sr(i)*4,0,0,TAU);g.fill()}for(let i=0;i<7;i++)gl(g,'#ff6a14',i*VW/6,gy-8,190,.35+.1*Math.sin(t*2+i),70)}
